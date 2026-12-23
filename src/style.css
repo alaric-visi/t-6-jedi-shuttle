@@ -1,0 +1,90 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0a10;
+  --fg: #f0e9e2;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+#gl {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.ready #gl {
+  opacity: 1;
+}
+
+#sound {
+  position: fixed;
+  right: calc(20px + env(safe-area-inset-right, 0px));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px 0 12px;
+  border: 1px solid rgb(240 233 226 / 0.28);
+  border-radius: 6px;
+  background: rgb(11 10 16 / 0.62);
+  color: var(--fg);
+  font: 500 0.875rem / 1 system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s, background 0.15s;
+}
+
+.ready #sound {
+  opacity: 1;
+}
+
+#sound:hover {
+  background: rgb(40 36 48 / 0.8);
+}
+
+#sound:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+#sound[aria-pressed="false"] .waves {
+  opacity: 0.25;
+}
+
+.idle #sound[aria-pressed="true"]:not(:focus-visible) {
+  opacity: 0;
+}
+
+.idle {
+  cursor: none;
+}
+
+#msg {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  max-width: min(32rem, calc(100% - 3rem));
+  margin: 0;
+  color: var(--fg);
+  font: 400 1rem / 1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #gl,
+  #sound {
+    transition: none;
+  }
+}

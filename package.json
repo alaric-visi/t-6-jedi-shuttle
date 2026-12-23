@@ -1,0 +1,26 @@
+{
+  "name": "t-6-jedi-shuttle",
+  "private": true,
+  "version": "2.0.0",
+  "description": "A looping 90-second flight of a procedural T-6 Jedi Shuttle, with a synthesised drum and bass soundtrack. Three.js and TypeScript.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"tests/*.test.ts\"",
+    "soundtrack": "node scripts/soundtrack.ts",
+    "sheet": "node scripts/capture.ts sheet",
+    "bench": "node scripts/capture.ts bench --size 1600x900",
+    "film": "node scripts/capture.ts film --size 1920x1080"
+  },
+  "dependencies": {
+    "three": "^0.185.1"
+  },
+  "devDependencies": {
+    "@types/three": "^0.185.1",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}
